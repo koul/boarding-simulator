@@ -1,10 +1,10 @@
-# Boarding Lab ✈
+# Boarding Simulator ✈
 
 **Which passengers should board first?** Race up to six planes on the same clock, watch the aisle clog up, and test whether the winning strategy holds up over 1,000 flights.
 
-[**Launch Boarding Lab →**](https://koul.github.io/boarding-lab/) · [Download the offline app](https://github.com/koul/boarding-lab/raw/refs/heads/main/index.html) · [How the model works](#how-the-model-works) · [Research](#research)
+[**Launch Boarding Simulator →**](https://koul.github.io/boarding-simulator/) · [Download the offline app](https://github.com/koul/boarding-simulator/raw/refs/heads/main/index.html) · [How the model works](#how-the-model-works) · [Research](#research)
 
-[![Four Airbus A320 cabins at 05:10. The Steffen strategy has seated 128 passengers while random boarding has seated 62.](screenshots/race.png)](https://koul.github.io/boarding-lab/)
+[![Four Airbus A320 cabins at 05:10. The Steffen strategy has seated 128 passengers while random boarding has seated 62.](screenshots/race.png)](https://koul.github.io/boarding-simulator/)
 
 ## Try a five-minute experiment
 
