@@ -1,0 +1,456 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Boarding Lab · Flight simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a101c;color:#ebf2fb;font:14px Arial,Helvetica,sans-serif;--mint:#5de4c1;--line:#293647;--dim:#a5b4ca;--ink:#122940;--bg:#141e2d;color-scheme:dark}main{max-width:1510px;padding:0 4% 40px;margin:auto}header,nav,.flex,.controls,.legend,h2,button,.logo,.tabs,.line{display:flex;align-items:center;gap:12px}header{height:80px;border-bottom:1px solid var(--line);gap:24px}.logo{font-weight:750;font-size:25px;letter-spacing:-1px;white-space:nowrap;gap:8px}.logo svg{width:39px;height:39px;color:var(--mint)}button,select,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:10px 12px;border-radius:9px;justify-content:center}button:hover,select:hover{background:#ffffff12}svg{width:18px;height:18px;flex:none}button{gap:8px;font-weight:500}.push{margin-left:auto}.outline,select,input[type=number]{border:1px solid #354458;background:#192537}input[type=number]{cursor:text}nav{gap:4px;margin-left:2vw}nav button{color:var(--dim);font-size:15px;font-weight:600;padding:11px 18px}button.sel{background:#163837;color:var(--mint)}.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}.view{position:relative;background-color:#c6dbef;background-image:linear-gradient(#ffffff40 1px,transparent 1px),linear-gradient(90deg,#ffffff40 1px,transparent 1px),radial-gradient(ellipse,#e5f3ff,transparent 82%);background-size:32px 32px,32px 32px,100% 100%;color:var(--ink)}.toolbar{display:flex;align-items:flex-start;gap:8px;position:absolute;top:17px;left:19px;right:19px;pointer-events:none}.toolbar button,.toolbar select{pointer-events:auto;background:#f7fbffdc;color:var(--ink);border:0;box-shadow:0 1px 4px #26406524;font-weight:bold}.toolbar select{font-size:17px;letter-spacing:-.4px;color-scheme:light}.toolbar button:hover{background:white}.mono,time,output,.num,.tag{font-family:'Courier New',monospace;font-weight:bold}.mono{font-size:12px;letter-spacing:.45px;color:#526c85}.legend{position:absolute;bottom:16px;left:19px;gap:16px;font-size:12px;font-weight:600;background:#f7fbffed;padding:10px 14px;border-radius:9px;box-shadow:0 2px 6px #28446712}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:100%;background:var(--c);box-shadow:inset 0 0 0 1px #203a5935}.legend span:first-child i{border-radius:3px}.stage{overflow:auto;scrollbar-width:thin}canvas{display:block;width:100%;height:clamp(355px,29vw,452px)}.zoom canvas{width:max(175%,1140px);height:clamp(410px,41vw,670px)}.controls{padding:15px 21px;gap:13px}.play{background:var(--mint);color:#092d2b;border-radius:50%;width:44px;height:44px;flex:none}.play:hover,.primary:hover{background:#91ffe3}time{font-size:18px}small,.sub{color:var(--dim);font-size:13px;line-height:1.5}.controls small{font:14px monospace}.controls input{flex:1;min-width:40px}input{accent-color:var(--mint)}input[type=range]{appearance:none;-webkit-appearance:none;padding:0;background:linear-gradient(to right,var(--mint) var(--fill),#384458 var(--fill));height:5px;border-radius:8px;margin:10px 0}input::-webkit-slider-thumb{-webkit-appearance:none;background:var(--mint);width:14px;height:14px;border-radius:50%}select{padding:9px 11px}.section{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px}article{padding:21px 23px}h2{font-size:19px;letter-spacing:-.5px;margin:0 0 10px}h2 svg{color:var(--mint)}.row{display:grid;grid-template-columns:20px 149px 1fr 55px;width:100%;text-align:left;font-size:14px;padding:8px 11px;gap:10px;margin:2px 0;border:1px solid transparent}.row[aria-pressed=true]{background:#1b353b;border-color:#32796e;color:var(--mint)}.row .num{text-align:right}.rank{color:var(--dim);font:12px monospace}.bar{background:#2b394c;height:7px;border-radius:5px;overflow:hidden}.bar div{background:#849dbf;height:100%;border-radius:5px}.row[aria-pressed=true] .bar div,.progress div{background:var(--mint)}#list{margin:14px -7px -7px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0;border-top:1px solid var(--line)}.stats>div{padding:0 19px;border-right:1px solid var(--line)}.stats>div:last-child{border:0}.stats b{font-size:24px;letter-spacing:-.9px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}.stats b small{font-size:17px;font-weight:400}.mint,.stats>div:first-child b{color:var(--mint)}.progress{margin-top:9px;height:6px}.detail{border-top:1px solid var(--line);padding-top:15px;line-height:1.55;color:#b8c6d8}.detail strong{color:white}.tag{color:var(--mint);font-size:11px;letter-spacing:1.3px;text-transform:uppercase}dialog{width:min(660px,95vw);max-height:90vh;color:white;padding:24px!important;overflow:auto!important}dialog::backdrop{background:#020916c4;backdrop-filter:blur(5px)}p{color:#bccbdd;line-height:1.57}label{display:block;margin:12px 0}output{float:right;color:var(--mint)}label input[type=range]{width:100%}.primary{padding:12px 18px;background:var(--mint);color:#112435;font-weight:bold}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #699cff}h1,h3{margin:0;letter-spacing:-.6px}h1{font-size:24px}h3{font-size:16px}.line{padding:18px 0;flex-wrap:wrap}.line b{font-size:15px}.line .sub{padding-left:3px}#fleet{font-weight:600;font-size:15px}.grid,.races{display:grid;grid-template-columns:1fr 1fr;gap:16px}.races{gap:12px}.racehead{padding:12px 14px}.races canvas{height:clamp(130px,10vw,180px)}.races .view{border-radius:12px}.races{padding:12px 12px 0}.racehead time{font-size:16px}.races .bar{margin:0;height:5px}.racehead .sub{font-size:12px}.racer{border:1px solid #304057;border-radius:13px;background:#0f1928;overflow:hidden}.racer.win{border-color:var(--mint)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:12px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}#matrix td:not(:first-child){border:3px solid var(--bg);border-radius:8px;font-weight:bold}#matrix td:first-child,#matrix th:first-child{position:sticky;left:0;background:var(--bg)}.hot{display:flex;gap:2px;margin:9px 0}.hot i{height:30px;flex:1;border-radius:3px}.chart{width:100%;height:auto;display:block;margin:8px 0}.gap{margin-top:18px}.check{border:1px solid var(--line);padding:13px;border-radius:8px;margin:0;cursor:pointer}a{color:var(--mint)}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}.muted{color:var(--dim)}.pill{border-radius:6px;padding:6px 8px;background:#192b3c;font-size:12px;color:#c4d3e6}.field{gap:0 25px}.field label{font-size:13px}.field small{font-size:11px}.wrap{flex-wrap:wrap}.hint{position:absolute;right:20px;bottom:20px}.hint span{display:inline-block;background:#f7fbffde;padding:6px 9px;border-radius:6px}.sub b{color:#eaf3ff}.racehead h3{font-size:15px}details{margin:18px 0}summary{cursor:pointer;font-weight:bold}.foot{font-size:12px;color:#95a7bf;margin:18px 0}.foot button{font-size:12px;color:var(--mint);padding:2px}.scroll button{padding:0}.racehead .tag{letter-spacing:.3px}
+@media(max-width:980px){.section{grid-template-columns:1fr}main{padding:0 2% 20px}header{gap:7px}nav{margin:0}nav button{padding:9px}.line .sub,.hint{display:none}.races{grid-template-columns:1fr 1fr}.racehead{gap:6px;flex-wrap:wrap}.racehead h3{width:100%}.racehead time{margin-left:auto}.racehead .sub{margin-left:0}}
+@media(max-width:735px){header{height:auto;flex-wrap:wrap;padding:10px 0 6px;gap:4px}.logo{font-size:21px;gap:6px}.logo svg{width:32px}header button{padding:8px;font-size:12px}#help span{display:none}nav{order:4;width:100%}nav button{flex:1;font-size:14px}.toolbar{top:12px;left:12px;right:12px}.toolbar select{font-size:15px;max-width:165px}.legend{left:6px;right:6px;bottom:10px;justify-content:space-around;gap:3px;padding:9px 4px;font-size:10px}.legend span{gap:3px}.controls{padding:12px;gap:6px;flex-wrap:wrap;justify-content:space-between}.controls input{order:-1;flex-basis:100%}.controls small{font-size:12px}canvas{height:262px}.zoom canvas{width:1080px;height:368px}article{padding:16px}.row{font-size:12px;grid-template-columns:12px 110px 1fr 42px;padding:10px 6px;gap:6px}.section{margin-top:12px;gap:12px}.sub{font-size:12px}.play{width:38px;height:38px}.line{padding:12px 0;gap:6px}.line select,#fleet{font-size:12px;max-width:48%;padding:8px 4px}.line button{font-size:12px;padding:8px}.line .tag{display:none}.stats{grid-template-columns:1fr 1fr;gap:12px 0}.stats b{font-size:20px}.stats>div{padding:0 14px}.races{grid-template-columns:1fr;padding:7px 7px 0;gap:6px}.races canvas{height:94px}.racehead{padding:7px 10px}.racehead h3{width:auto;font-size:13px}.racehead .sub{margin-left:auto}.racehead time{margin-left:2px;font-size:13px}.grid{grid-template-columns:1fr}.field{gap:2px}dialog{padding:16px!important}.racehead .tag{font-size:10px}.line h1{width:100%;font-size:20px}.check{padding:8px}.grid.picks{grid-template-columns:1fr 1fr;font-size:12px;gap:5px}.pill{display:none}h2{font-size:17px}.racehead .sub{font-size:11px}.line #choose{margin-left:auto}#flow{margin-left:auto}}
+
+#list{display:flex;flex-direction:column}.row:disabled{opacity:1;cursor:default}.row:disabled:hover{background:transparent}
+@supports not (inset:1px){header>*+*,.legend span+span,.flex>*+*,.controls>*+*,.line>*+*,.toolbar>*+*{margin-left:9px}.logo svg,.legend i,h2 svg,button svg{margin-right:5px}.push{margin-left:auto}#seek{margin:10px}.controls time{margin-right:6px}.toolbar button{margin-left:7px}.toolbar .push{margin-left:auto}@media(max-width:735px){.legend span+span,.controls>*+*,.line>*+*,nav{margin-left:0}.legend i{margin-right:3px}.push{margin-left:auto}.controls button{padding:6px}#seek{margin:10px 0}}}
+.racehead time{padding-left:5px}.foot button{display:inline}.racehead .tag{white-space:nowrap}.races canvas{max-height:220px}.line .sub{font-size:14px}.row[hidden]{display:none}
+@media(max-width:480px){.controls{gap:3px;padding:12px 8px}.controls button{padding:6px}.line{gap:4px}.line #fleet{max-width:42%}.line #flow{max-width:34%}.line #choose{padding:8px 4px;font-size:11px}.toolbar select{max-width:145px}.toolbar{gap:4px}.toolbar #deck{font-size:12px;padding:10px 6px}.legend{font-size:10px}.legend i{width:8px;height:8px}}
+</style>
+<main><header><div class=logo><svg viewBox="0 0 40 40" fill=currentColor><path d="M2 22l13-4L24 3h6l-5 13 10-2q8 1 2 5l-13 4-9 14H9l5-12-9 1zM1 13h11l-2 3H3zM3 30h7l-1 3H1z"/></svg>Boarding Lab</div><nav id=tabs><button class=sel>Simulate</button><button>Race</button><button>Analyze</button></nav><button id=help class=push data-i=help><span>Methods</span></button><button id=settings class=outline data-i=tune>Settings</button></header>
+<div class=line><select id=fleet aria-label="Aircraft"></select><span class=sub id=spec></span><div class=push></div><span class=tag id=seed></span><select id=flow aria-label="Arrival mode"><option>Ready queue</option><option>Timed arrivals</option></select><button id=choose class=outline hidden>Choose racers</button></div>
+<div id=watch>
+<div class=panel>
+<div class=view id=single><div class=stage id=stage><canvas id=plane aria-label="Animated cutaway of aircraft"></canvas></div>
+<div class=toolbar><select id=method aria-label="Boarding strategy"></select><div class=push></div><button id=deck hidden>Upper deck</button><button id=zoom data-i=zoom aria-label="Zoom in"></button></div>
+<div class=legend><span><i style="--c:#11ac92"></i>Seated</span><span><i style="--c:#6352dc"></i>Walking</span><span><i style="--c:#f88415"></i>Stowing</span><span><i style="--c:#e34163"></i>Blocked</span><span><i style="--c:#f8c622"></i>Standing</span></div>
+<div class="hint mono"><span id=state></span></div></div>
+<div id=race hidden><div class=races id=tracks></div></div>
+<div class=controls><button id=reset data-i=reset title="Restart" aria-label="Restart"></button><button class=play id=play></button><button id=end data-i=end title="Jump to finish" aria-label="Jump to finish"></button><div><time id=clock></time> <small id=total></small></div><input type=range id=seek min=0 step=.1 aria-label="Boarding time"><select id=speed aria-label="Playback speed"><option>1×</option><option>5×</option><option>10×</option><option selected>20×</option><option>50×</option><option>60×</option></select></div>
+<div class=stats id=stats></div></div>
+<div class=section><article class=panel><h2 data-i=bars id=ranktitle>Boarding times</h2><div class=sub id=ranknote></div><div id=list></div></article>
+<article class=panel><h2 data-i=pulse id=charttitle>Cabin congestion</h2><div id=insight></div></article></div>
+</div>
+<div id=analysis hidden>
+<div class=panel><article><div class="flex wrap"><h1>Strategy comparison</h1><div class=push></div><select aria-label="Trial count" id=trials><option value=20>20 runs</option><option value=100>100 runs</option><option value=1000>1,000 runs</option></select><button id=run class=primary>Run analysis</button><button id=csv class=outline disabled>Export CSV</button></div>
+<p id=anote></p><div class="bar progress"><div id=work style="width:0"></div></div>
+<div id=results></div></article></div>
+<article class="gap panel"><h2>Across aircraft</h2><div class=sub>Mean boarding times by cabin. Brighter mint marks faster methods within each column. Select an aircraft above to inspect its full results.</div><div class=scroll id=matrix></div></article>
+<article class="gap panel" id=validation></article></div>
+<div class=foot>Illustrative model · One front door · Assigned seats · <button id=info>Assumptions &amp; sources</button></div></main>
+<dialog class=panel id=modal><h2><span id=heading></span><button class=push id=closeBtn aria-label=Close data-i=close></button></h2><div id=body></div></dialog>
+<script>
+const $=id=>document.getElementById(id),icons={help:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',tune:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',zoom:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 10h8M10 6v8',minus:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 10h8',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',end:'M6 5l10 7-10 7zM19 5v14',play:'M6 4l13 8-13 8z',pause:'M7 5h3v14H7zM15 5h3v14h-3z',bars:'M3 5h10M3 12h18M3 19h14',pulse:'M1 12h5l4-9 5 18 3-9h5',close:'M5 5l14 14M19 5L5 19'};
+function icon(k){return '<svg viewBox="0 0 24 24" fill="'+(['play','pause','end'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
+// One stream for passenger traits and one shared schedule for every policy.
+const fleet=[
+ ['Airbus A320',[[30,3,3]]],
+ ['Boeing 737-800',[[31,3,3]]],
+ ['Airbus A321',[[38,3,3]]],
+ ['Embraer E175',[[19,2,2]]],
+ ['Airbus A220',[[25,2,3]]],
+ ['Boeing 787',[[32,3,3,3]]],
+ ['Airbus A350',[[36,3,3,3]]],
+ ['Boeing 777',[[40,3,4,3]]],
+ ['Airbus A380',[[35,3,4,3],[25,2,4,2]]],
+ ['12-row experiment',[[12,3,3]]],
+ ['850-seat stress test',[[45,3,4,3],[50,2,4,2]]]
+];
+const names=['Random','Back to front','Front to back','Strict row by row','Window first','Rotating zones','Reverse pyramid','Steffen','Modified Steffen'];
+const descriptions=[
+'Shuffle all assigned seats across both aisles when present.',
+'Call rear zones first, mixing all aisles within each zone.',
+'Call forward zones first, mixing all aisles within each zone.',
+'Work forward one row at a time, filling the deepest seats first across all aisles.',
+'Fill seats farthest from each assigned aisle first, then move inward. This is WILMA on a 3–3 cabin.',
+'Alternate rear and front zones toward the center, shuffling both aisles together.',
+'Call diagonal groups that combine rear rows with deeper seats farther forward on each aisle.',
+'Walk forward in alternate rows by seat depth, side and parity, interleaving aisles at each row.',
+'Shuffle four groups by alternating row parity and side of each aisle, without ordering seats within groups.'];
+const defaults={load:100,carry:90,stow:14,walk:.8,variation:20,pitch:.8,move:2.4,groups:5,disorder:0,gap:3.7,mode:0,seed:18};
+const totalSeats=i=>fleet[i][1].reduce((n,[r,...b])=>n+r*b.reduce((a,v)=>a+v,0),0);
+function rng(seed){
+ let a=seed|0;
+ return ()=>{a=(a+0x6D2B79F5)|0;let z=Math.imul(a^a>>>15,1|a);z^=z+Math.imul(z^z>>>7,61|z);return ((z^z>>>14)>>>0)/4294967296}
+}
+function shuffle(list,rand){for(let k=list.length-1;k>0;k--){let j=Math.floor(rand()*(k+1));[list[k],list[j]]=[list[j],list[k]]}return list}
+function manifest(i,c,seed){
+ const rand=rng(seed),seats=[],decks=[],arrivals=[],lanes=[];
+ fleet[i][1].forEach(([rows,...blocks],deck)=>{
+  let n=blocks.reduce((a,b)=>a+b),gaps=blocks.length-1,axes=[blocks[0]];
+  if(gaps===2)axes.push(blocks[0]+blocks[1]+1);
+  const offset=lanes.length;axes.forEach(()=>lanes.push(rows));
+  decks.push({rows,axes,blocks,size:n+gaps,offset});
+  for(let r=1;r<=rows;r++){
+   for(let y=0;y<n+gaps;y++){
+    if(axes.includes(y))continue;
+    let a=gaps===2&&(y*2>axes[0]+axes[1]||(y*2===axes[0]+axes[1]&&r%2===0))?1:0;
+    let distance=y-axes[a];
+    seats.push({id:seats.length,r,y,deck,lane:offset+a,axis:axes[a],side:distance>0?1:0,depth:Math.abs(distance),rows})
+   }
+  }
+ });
+ let list=shuffle(seats.slice(),rand).slice(0,Math.round(seats.length*c.load/100));
+ let time=0;
+ let people=list.map((s,j)=>{
+  if(j&&c.mode)time-=c.gap*Math.log(1-rand());arrivals.push(time);
+  let bag=rand()<c.carry/100,storage=c.stow*Math.pow(-Math.log(1-rand()),1/1.7)/.8922;
+  return {...s,bag:bag?storage:0,speed:c.walk*(1+c.variation/100*(2*rand()-1)),noise:rand(),to:rand()}
+ });
+ return {i,c,seed,seats,decks,lanes,arrivals,people};
+}
+function priority(p,id,c){
+ let z=Math.floor((p.r-1)*c.groups/p.rows),back=c.groups-1-z,deep=3-p.depth,parity=(p.rows-p.r)%2;
+ switch(id){
+ case 0:return 0;
+ case 1:return back;
+ case 2:return z;
+ case 3:return (p.rows-p.r)*4+deep;
+ case 4:return deep;
+ case 5:return Math.min(2*back,2*z+1);
+ case 6:return back+deep;
+ case 7:return ((deep*2+parity)*2+p.side)*100+p.rows-p.r;
+ case 8:return parity*2+p.side;
+ }
+}
+function simulate(m,id,record=true,check=false){
+ const {c,people,arrivals,lanes}=m,steps=Math.round(c.pitch/.4),queue=people.slice();
+ if(id)queue.sort((a,b)=>priority(a,id,c)-priority(b,id,c));
+ if(id&&c.disorder){
+  let moved=queue.filter(p=>p.noise<c.disorder/100);
+  let left=queue.filter(p=>p.noise>=c.disorder/100);
+  moved.forEach(p=>left.splice(Math.floor(p.to*(left.length+1)),0,p));queue.splice(0,queue.length,...left)
+ }
+ let cells=lanes.map(rows=>new Float64Array(rows*steps+1)),occupied=new Map,events=[],heat=lanes.map(n=>new Float64Array(n+1));
+ let end=0,door=0,conflicts=0,wait=0,storage=0,gateWait=0;
+ const seen=new Set();
+ for(let j=0;j<queue.length;j++){
+  const p=queue[j],line=cells[p.lane],dt=.4/p.speed,n=p.r*steps;
+  let entry=Math.max(door,arrivals[j],line[0]),at=entry,route=record?[entry]:null;
+  gateWait+=entry-arrivals[j];
+  for(let k=1;k<=n;k++){
+   let next=Math.max(at+dt,line[k]);
+   if(check&&(at+1e-8<line[k-1]||next<line[k]))throw Error('Overlapping aisle occupancy');
+   const pause=Math.max(0,next-at-dt);
+   wait+=pause;heat[p.lane][Math.ceil((k-1)/steps)]+=pause;
+   line[k-1]=next;at=next;if(record)route.push(at)
+  }
+  door=Math.max(entry+.4/c.walk,line[0]);
+  let key=(p.lane*100+p.r)*10+p.side*4,block=[];
+  for(let d=1;d<p.depth;d++){let a=occupied.get(key+d);if(a)block.push(a)}
+  const count=block.length,moves=count===2?9:count?block[0].depth===1?4:5:1;
+  const stowed=at+p.bag,finish=stowed+c.move*moves;
+  if(check&&(seen.has(p.id)||occupied.has(key+p.depth)||block.some(b=>b.finish>at)))throw Error('Invalid seat allocation');
+  if(check)seen.add(p.id);
+  occupied.set(key+p.depth,{id:p.id,depth:p.depth,finish,y:p.y});
+  line[n]=finish+dt;end=Math.max(end,finish);storage+=p.bag;conflicts+=count;
+  if(record)events.push({...p,entry,route,dt,at,block,stowed,finish});
+ }
+ if(check&&(seen.size!==people.length||occupied.size!==people.length||!Number.isFinite(end)))throw Error('Incomplete boarding');
+ return {id,end,events,conflicts,wait,heat,gateWait,storage}
+}
+function stats(values){
+ const a=values.slice().sort((a,b)=>a-b),n=a.length,mean=a.reduce((s,x)=>s+x,0)/n;
+ let sd=Math.sqrt(a.reduce((s,x)=>s+(x-mean)**2,0)/(n-1)),q=p=>{let u=p*(n-1),k=Math.floor(u);return a[k]+(a[k+1]-a[k])*(u-k)};
+ return {mean,sd,lo:q(.05),hi:q(.95),median:q(.5),ci:sd*(n===20?2.093:n===100?1.984:1.962)/Math.sqrt(n)}
+}
+let g;
+function box(x,y,w,h,r,f,s){r=Math.min(w/2,h/2,r);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();paint(f,s)}
+function dot(x,y,r,f,s){g.beginPath();g.arc(x,y,r,0,7);paint(f,s)}
+function paint(f,s){if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.stroke()}}
+function path(d,f,s){let p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.stroke(p)}}
+function grad(y,h,...colors){let l=g.createLinearGradient(0,y,0,y+h);colors.forEach((c,i)=>l.addColorStop(i/(colors.length-1),c));return l}
+function makeView(canvas,d){
+ let {rows,size,axes}=model.decks[d],pitch=728/rows,step=147/size;
+ let X=r=>222+pitch*(r-.5),Y=y=>(y-(size-1)*.5)*step;
+ let ratio=Math.min(devicePixelRatio||1,2),bg=document.createElement('canvas');
+ let W=canvas.width=bg.width=Math.max(1,Math.round(canvas.clientWidth*ratio)),H=canvas.height=bg.height=Math.max(1,Math.round(canvas.clientHeight*ratio)),scale=Math.min(W/1200,H/214);
+ function transform(){g.setTransform(scale,0,0,scale,(W-1200*scale)/2,H/2)}
+ g=bg.getContext('2d');transform();
+const metal=grad(-95,190,'#b6cada','#f8fbff','#ffffff','#e8eff6','#9cb3cb');
+g.shadowColor='#29496c45';g.shadowBlur=15*scale;g.shadowOffsetY=10*scale;
+for(let side of [-1,1]){
+g.save();g.scale(1,side);
+path('M464 64L786 423L846 431L709 102L785 73Z','#edf4fa','#99adc5');
+path('M512 78L810 423M651 80L806 363M675 84L818 363M618 207L733 207M675 268L758 268M733 331L788 331',null,'#bacbdc');
+path('M1014 57L1134 208L1173 212L1126 44Z','#f0f6ff','#9baec1');
+path('M1064 90L1157 199L1123 70Z','#108c83');
+box(479,144,119,55,18,'#526981');box(471,139,114,65,16,grad(139,65,'#92a8bf','#eef6ff','#ffffff','#c9d9e8','#859cb5'),'#8ea5bf');
+box(467,141,14,61,7,'#32465e','#eef6ff');box(483,141,4,61,2,'#8da2bd');box(502,140,5,63,2,'#1eb8a0');path('M559 140v63',null,'#aabed1');
+g.restore()}
+path('M34 0C34 -44 126 -94 216 -94H950Q1060 -94 1163 -13Q1181 0 1163 13Q1060 94 950 94H216C126 94 34 44 34 0Z',metal,'#819ab6');
+g.shadowColor='transparent';
+for(let side of [-1,1]){g.save();g.scale(1,side);
+path('M68 2L91 2L96 23L76 30Q69 20 68 2M78 33L98 26L109 38L95 46Z M98 48L113 40L127 45L118 55Z','#203950','#6b8ba5');
+path('M151 78Q130 0 151 -78',null,'#b5c6d8');
+for(let x=224;x<949;x+=17)box(x,85,9,4,2,'#738ba6');
+box(167,74,32,12,3,'#d4e1ec','#8098b3');box(961,74,31,11,3,'#d4e1ec','#8098b3');
+path('M1013 0L1040 77Q1104 60 1166 9L1168 0Z','#17344d');path('M1021 0L1056 72L1073 65L1044 0Z','#29d1b5');
+g.restore()}
+path('M1005 0Q1025 -13 1164 -5L1183 0L1164 5Q1025 13 1005 0','#f2f6fc','#92abc5');
+ box(157,-79,839,158,24,'#e4edf6','#a8bed0');
+ for(const a of axes){box(165,Y(a)-step*.5,820,step,4,'#fbfdff');path('M173 '+Y(a)+'h19m-6 -5 6 5-6 5',null,'#28776d')}
+ g.font='bold '+Math.min(11,step*.69)+'px Arial';g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='#607994';
+ for(let r=1;r<=rows;r++)for(const a of axes)g.fillText(r,X(r),Y(a)+.4);
+ let letter=0;
+ for(let y=0;y<size;y++)if(!axes.includes(y)){g.fillText('ABCDEFGHJK'[letter++],211,Y(y));g.fillText('ABCDEFGHJK'[letter-1],964,Y(y))}
+ function chair(s,filled){
+ let x=X(s.r),y=Y(s.y),w=Math.min(pitch-3,step*1.11),h=step*.8;
+ box(x-w/2,y-h/2,w,h,3,filled?'#20b99c':'#c3cfdf',filled?'#098d7e':'#a3b5c9');
+ box(x+w*.29,y-h*.54,w*.23,h*1.08,2,filled?'#068373':'#91a6bf');
+ box(x-w*.4,y-h*.42,w*.55,1.6,.8,'#ffffff7a')
+ }
+ for(let s of model.seats)if(s.deck===d)chair(s,false);
+ const unit=Math.min(step*.48,pitch/(cfg.pitch/.4)*.48);
+ function person(x,y,color,angle=0,bag=false){
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(unit/8,unit/8);
+ if(bag)box(-8,-11,10,6,2,'#684020','#fff');
+ box(-5,-9,10,18,5,color,'#ffffff');dot(.4,0,5.6,color,'#ffffff');dot(2,-1,2,'#ffffff65');g.restore()
+ }
+ const tiny=canvas.id!=='plane';
+ return function(run,t){
+ g=canvas.getContext('2d');g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);transform();
+ let displaced=new Set(),active=[];
+ for(const p of run.events){
+ if(p.deck!==d||p.entry>t)continue;
+ if(t<p.finish){active.push(p);if(t>=p.stowed)for(let b of p.block)displaced.add(b.id)}
+ }
+ for(const p of run.events)if(p.deck===d&&p.finish<=t&&!displaced.has(p.id))chair(p,true);
+ for(const p of active){
+ let x=X(p.r),y=Y(p.axis);
+ if(t<p.at){
+ let route=p.route,l=0,r=route.length-1;
+ while(r-l>1){let k=(l+r)>>1;if(route[k]>t)r=k;else l=k}
+ let u=(route[r]-t)/p.dt;
+ x=X((r-Math.min(1,u))/(cfg.pitch/.4));
+ person(x,y,u>1?'#e34163':'#6352dc');
+ }else if(t<p.stowed){
+ person(x,y,'#f88415',Math.sin(t*5)*.3,true)
+ }else{
+ let u=(t-p.stowed)/(p.finish-p.stowed),k=p.block.length;
+ let into=k?Math.max(0,Math.min(1,(u-.35)/.32)):u;
+ for(let j=0;j<k;j++){
+ let b=p.block[j],v=Math.max(0,Math.min(1,u*3.6-j*.27,(1-u)*3.6-(k-1-j)*.27));
+ person(x+(1.1-j*2.2)*unit*v,Y(b.y)*(1-v)+y*v,'#f8c622')
+ }
+ person(x-(k?unit*2.7*(1-into)*Math.min(1,4*u):0),y+(Y(p.y)-y)*into,'#6352dc',p.side?1.57:-1.57)
+ }
+ }
+ if(tiny&&model.decks.length>1){g.font='bold 14px Arial';g.fillStyle='#1c4566';g.fillText(d?'UPPER':'MAIN',50,-69)}
+ }
+}
+let cfg={...defaults},planeID=0,method=0,tab=0,deck=0,t=0,last=0,running=false,model,runs,views=[],racers=[0,4,6,7],duration,sorted,batch=null,token=0,busy=false;
+const fmt=s=>{let a=Math.round(s);return String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')};
+const percent=x=>Math.floor(x*100)+'%';
+const opt=(s,i)=>'<option value="'+i+'">'+s+'</option>';
+$('fleet').innerHTML=fleet.map((p,i)=>opt(p[0],i)).join('');
+$('method').innerHTML=names.map(opt).join('');
+const tracks=()=>tab===1?racers:[method];
+function load(reset=true){
+ model=manifest(planeID,cfg,cfg.seed);runs=names.map((_,id)=>simulate(model,id,true,true));
+ if(reset)t=0;
+ deck=0;$('flow').selectedIndex=cfg.mode;$('fleet').value=planeID;
+ $('spec').textContent=model.people.length+' passengers  ·  '+model.decks.map(d=>d.blocks.join('–')).join(' / ')+'  ·  '+cfg.carry+'% bag chance';
+ $('seed').textContent='Seed '+cfg.seed;
+ refresh()
+}
+function refresh(){
+ running=false;
+ Array.from($('tabs').children).forEach((el,i)=>el.classList.toggle('sel',tab===i));
+ $('watch').hidden=tab===2;$('analysis').hidden=tab!==2;$('choose').hidden=tab!==1;
+ if(tab===2){analyze();return}
+ $('race').hidden=tab!==1;$('single').hidden=tab!==0;$('method').value=method;
+ $('deck').hidden=model.decks.length===1;$('deck').textContent=deck?'Main deck':'Upper deck';
+ sorted=runs.filter(r=>tab===0||racers.includes(r.id)).sort((a,b)=>a.end-b.end);
+ duration=Math.max(...tracks().map(id=>runs[id].end));t=Math.min(duration,t);
+ $('seek').max=duration;$('total').textContent='/ '+fmt(duration);
+ $('tracks').innerHTML=tab===1?racers.map(id=>'<div class=racer id="race'+id+'"><div class="flex racehead"><h3>'+names[id]+'</h3><span class="push sub" id="n'+id+'"></span><time id="c'+id+'"></time></div>'+model.decks.map((_,k)=>'<div class=view><canvas id="a'+id+'d'+k+'" aria-label="'+names[id]+'"></canvas></div>').join('')+'<div class="bar progress"><div id="p'+id+'"></div></div></div>').join(''):'';
+ $('stats').innerHTML=(tab===0?['Seated','In the aisle','Stowing bags','Seat conflicts']:['Leading','Most seated','Finished','Passengers per flight']).map((x,i)=>'<div><small>'+x+'</small><b id="s'+i+'"></b></div>').join('');
+ $('ranktitle').innerHTML=icon('bars')+(tab?'Race results':'Boarding times');
+ $('ranknote').textContent=tab?'Ranked by seats filled, then finish time. Select a finisher to replay.':'One shared passenger list. Select a method to replay it.';
+ $('charttitle').innerHTML=icon('pulse')+(tab?'Boarding progress':'Cabin congestion');
+ $('list').innerHTML=sorted.map((r,j)=>'<button class=row aria-pressed="'+(r.id===method&&tab===0)+'" data-id="'+r.id+'"><span class=rank>0'+(j+1)+'</span><span>'+names[r.id]+'</span><div class=bar><div style="width:'+(100*r.end/sorted[sorted.length-1].end)+'%"></div></div><span class=num>'+fmt(r.end)+'</span></button>').join('');
+ document.querySelectorAll('.row').forEach(el=>el.onclick=()=>{method=+el.dataset.id;t=0;tab=0;refresh();toggle(true);$('single').scrollIntoView({block:'nearest'})});
+ if(!tab)congestion();
+ else chart();
+ layout();toggle(false)
+}
+function layout(){
+ if(tab===2)return;
+ views=tab?racers.flatMap(id=>model.decks.map((d,j)=>[id,makeView($('a'+id+'d'+j),j)])):[[method,makeView($('plane'),deck)]];
+ draw()
+}
+function congestion(){
+ let r=runs[method],d=model.decks[deck],max=Math.max(1,...r.heat.flatMap(a=>Array.from(a).slice(1)));
+ let cells=d.axes.map((_,i)=>'<div class=hot>'+Array.from(r.heat[d.offset+i]).slice(1).map((v,j)=>'<i title="Row '+(j+1)+' · '+Math.round(v)+' passenger-seconds" style="background:hsl('+(210-201*v/max)+', '+(38+54*v/max)+'%, '+(26+38*v/max)+'%)"></i>').join('')+'</div>').join('');
+ $('insight').innerHTML='<p>Time spent waiting in the aisle by row, summed across passengers for this run.</p>'+cells+'<div class="flex sub">Front <span class=push>Rear</span></div><div class="flex gap"><span class=pill>Cool · less waiting</span><span class=pill style="color:#ff987a">Warm · more waiting</span></div><p><b class=mint>'+Math.round(r.wait/model.people.length)+' seconds</b> of average aisle waiting per passenger across the aircraft.</p><div class=detail><strong>'+names[method]+'</strong><br>'+descriptions[method]+'</div><button class="outline gap" id=compare>Compare in a race →</button>';
+ $('compare').onclick=()=>{if(!racers.includes(method))racers=[method,...racers.slice(1)];switchTab(1)}
+}
+const colors=['#51e0bb','#ae96fc','#72b4ff','#ffab5b','#fd7a9a','#ded474'];
+function chart(){
+ $('insight').innerHTML='<div class="flex wrap">'+racers.map((id,i)=>'<small style="color:'+colors[i]+'">● '+names[id]+'</small>').join('')+'</div><svg viewBox="0 0 440 220" class=chart>'+[0,50,100].map(n=>'<path d="M43 '+(189-n*1.7)+'H425" stroke="#394657"/><text x="0" y="'+(193-n*1.7)+'" fill="#a5b4ca" font-size="12">'+n+'%</text>').join('')+racers.map((id,i)=>'<polyline id="line'+id+'" stroke="'+colors[i]+'" fill="none" stroke-width="2.5"/>').join('')+'<text x="43" y="211" fill="#a5b4ca" font-size="12">00:00</text><text x="425" y="211" text-anchor="end" fill="#a5b4ca" font-size="12">'+fmt(duration)+'</text></svg><div id=finish class=detail></div>';
+ for(let id of racers)runs[id].times=runs[id].events.map(p=>p.finish).sort((a,b)=>a-b);
+}
+function draw(){
+ if(tab===2)return;
+ for(let [id,paintRun] of views)paintRun(runs[id],t);
+ let live=[],N=model.people.length,done=0,best=0,leader='—';
+ for(let id of tracks()){
+ let r=runs[id],count=0,inside=0,stowing=0,conflicts=0;
+ for(let p of r.events){
+ if(t>=p.finish)count++;else if(t>=p.entry)inside++;
+ if(t>=p.at&&t<p.stowed)stowing++;
+ if(t>=p.stowed)conflicts+=p.block.length
+ }
+ if(!tab){
+ $('s0').innerHTML=count+'<small> / '+N+' · '+percent(count/N)+'</small>';$('s1').textContent=inside;$('s2').textContent=stowing;$('s3').textContent=conflicts;
+ }else{
+ if(count>best){best=count;leader=names[id]}else if(count===best&&best>0)leader='Tie';
+ let complete=t>=r.end,won=complete&&r.end===sorted[0].end;
+ if(complete)done++;live.push({id,count,complete,end:r.end});
+ $('race'+id).classList.toggle('win',won);
+ $('n'+id).innerHTML=(won?'<span class=tag>Winner</span> ':complete?'Finished · ':'')+count+' / '+N;
+ $('c'+id).textContent=fmt(Math.min(t,r.end));$('p'+id).style.width=percent(count/N);
+ let pts='43,189';
+ for(let j=0;j<count;j++)pts+=' '+(43+382*r.times[j]/duration).toFixed(1)+','+(189-170*(j+1)/N).toFixed(1);
+ $('line'+id).setAttribute('points',pts+' '+(43+382*t/duration)+','+(189-170*count/N))
+ }
+ }
+ if(tab){
+ let winner=sorted[0],first=done?sorted.filter(r=>r.end===winner.end).length>1?'Tie':names[winner.id]:leader;
+ $('s0').textContent=first;$('s0').style.fontSize='17px';$('s1').textContent=best;$('s2').textContent=done+' / '+racers.length;$('s3').textContent=N;
+ live.sort((a,b)=>b.count-a.count||(a.complete?a.end-b.end:racers.indexOf(a.id)-racers.indexOf(b.id)));
+ live.forEach((v,j)=>{
+ let el=$('list').querySelector('[data-id="'+v.id+'"]');
+ el.style.order=j;el.disabled=!v.complete;el.firstElementChild.textContent='0'+(j+1);
+ el.lastElementChild.textContent=v.complete?fmt(v.end):percent(v.count/N);
+ el.querySelector('.bar div').style.width=percent(v.count/N);
+ el.querySelector('.bar div').style.background=colors[racers.indexOf(v.id)]
+ });
+ $('finish').textContent=done?(done===racers.length?first+' · '+fmt(sorted[sorted.length-1].end-winner.end)+' between first and last.':first+' finished first at '+fmt(winner.end)+'.'):'Each line shows the share seated on the same clock. All flights use the same seats, bags and passenger speeds.';
+ }
+ $('clock').textContent=fmt(t);$('seek').value=t;$('seek').style.setProperty('--fill',(100*t/duration)+'%');$('state').textContent=t>=duration?'COMPLETE':running?'● BOARDING':t?'PAUSED':'READY'
+}
+function toggle(on){
+ if(on&&t>=duration)t=0;running=on;last=performance.now();
+ $('play').innerHTML=icon(on?'pause':'play');$('play').title=on?'Pause':'Play';$('play').setAttribute('aria-label',$('play').title);draw()
+}
+function advance(now){
+ if(running&&now>last){t=Math.min(duration,t+Math.min(.25,(now-last)/1000)*parseInt($('speed').value));last=now;if(t>=duration)toggle(false);else draw()}
+}
+let lastFrame=performance.now();
+function tick(now){lastFrame=now;advance(now);requestAnimationFrame(tick)}
+// Some embedded viewers expose animation frames but never dispatch them.
+setInterval(()=>{const now=performance.now();if(running&&!document.hidden&&now-lastFrame>120)advance(now)},20);
+function switchTab(i){if(i===tab)return;tab=i;t=0;refresh()}
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>switchTab(i));
+$('play').onclick=()=>toggle(!running);$('reset').onclick=()=>{t=0;toggle(false)};$('end').onclick=()=>{t=duration;toggle(false)};
+$('seek').oninput=e=>{t=+e.target.value;if(duration-t<.1)t=duration;toggle(false)};
+$('fleet').onchange=e=>{planeID=+e.target.value;load()};
+$('flow').onchange=e=>{cfg.mode=e.target.selectedIndex;clearBatch();load()};
+$('method').onchange=e=>{method=+e.target.value;t=0;refresh();toggle(true)};
+$('deck').onclick=()=>{deck=1-deck;$('deck').textContent=deck?'Main deck':'Upper deck';congestion();layout()};
+$('zoom').onclick=()=>{let z=$('stage').classList.toggle('zoom');$('zoom').innerHTML=icon(z?'minus':'zoom');$('zoom').setAttribute('aria-label',z?'Zoom out':'Zoom in');layout();$('stage').scrollLeft=($('stage').scrollWidth-$('stage').clientWidth)/2};
+window.addEventListener('resize',layout);
+function modal(title,body){if(tab!==2)toggle(false);$('heading').textContent=title;$('body').innerHTML=body;$('modal').showModal();$('modal').scrollTop=0}
+$('closeBtn').onclick=()=>$('modal').close();
+$('choose').onclick=()=>{
+ modal('Choose 2–6 strategies','<p>Each flight will board the same passengers. Changing the lineup resets the race.</p><div class="grid picks">'+names.map((n,i)=>'<label class=check><input type=checkbox value="'+i+'" '+(racers.includes(i)?'checked':'')+'> '+n+'</label>').join('')+'</div><button id=apply class="primary gap">Set lineup</button>');
+ let picks=()=>Array.from(document.querySelectorAll('.check input:checked')).map(e=>+e.value);
+ document.querySelectorAll('.check input').forEach(e=>e.onchange=()=>{$('apply').disabled=picks().length<2||picks().length>6});
+ $('apply').onclick=()=>{racers=picks();$('modal').close();t=0;refresh()}
+};
+const params=[
+ ['load','Cabin occupancy',50,100,5,'%'],['carry','Bag probability',0,100,5,'%'],['stow','Mean bag time',2,35,1,' s'],['walk','Walking speed',.4,1.6,.1,' m/s'],['variation','Speed variation ±',0,40,5,'%'],['pitch','Row spacing',.4,1.6,.4,' m'],['move','Seat movement',1,5,.1,' s'],['groups','Boarding zones',2,10,1,''],['disorder','Out of order',0,50,5,'%'],['gap','Mean arrival gap',.5,10,.1,' s']
+];
+function settings(values){
+ modal('Simulation settings','<p>Applies to every flight. The arrival gap only affects timed arrivals.</p><div class="grid field">'+params.map(([id,label,min,max,step,unit])=>'<label>'+label+'<output></output><input id="f'+id+'" type=range min="'+min+'" max="'+max+'" step="'+step+'" value="'+values[id]+'"></label>').join('')+'</div><div class="flex wrap"><label>Seed <input type=number min=1 max=999999 value="'+values.seed+'" id=fseed></label><button class=outline id=randomize>Shuffle</button></div><div class="flex gap"><button id=def class=outline>Defaults</button><button id=apply class="primary push">Apply & reset</button></div>');
+ params.forEach(([id,label,min,max,step,u])=>{let el=$('f'+id);el.oninput=()=>{el.previousElementSibling.value=el.value+u;el.style.setProperty('--fill',(el.value-min)/(max-min)*100+'%')};el.oninput()});
+ $('randomize').onclick=()=>$('fseed').value=1+Math.floor(Math.random()*999999);
+ $('def').onclick=()=>{$('modal').close();settings(defaults)};
+ $('apply').onclick=()=>{if(!$('fseed').value||!$('fseed').checkValidity()){$('fseed').required=true;$('fseed').reportValidity();return}
+ cfg={...values,seed:+$('fseed').value};params.forEach(([id])=>cfg[id]=+$('f'+id).value);$('modal').close();clearBatch();load()}
+}
+$('settings').onclick=()=>settings(cfg);
+function clearBatch(){
+ token++;busy=false;batch=null;$('csv').disabled=true;$('run').textContent='Run analysis';$('results').innerHTML=$('matrix').innerHTML='';$('work').style.width='0'
+}
+function table(head,rows){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function summarize(b){
+ let out=names.map((name,id)=>{
+ let times=b.raw.map(a=>a[id].end),s=stats(times),wins=0,delta=stats(b.raw.map((v,i)=>v[0].end-times[i]));
+ for(let a of b.raw){let low=Math.min(...a.map(v=>v.end));if(a[id].end===low)wins+=1/a.filter(v=>v.end===low).length}
+ return {...s,id,name,delta,wins:wins/b.raw.length}
+ });return out
+}
+function showBatch(){
+ if(!batch)return;
+ let b=batch[planeID];
+ if(!b.summary){$('results').innerHTML='<p>Calculating '+fleet[planeID][0]+'…</p>'}
+ else{
+ let rank=b.summary.slice().sort((a,b)=>a.mean-b.mean);
+ $('results').innerHTML='<p><b class=mint>'+rank[0].name+'</b> has the lowest mean time on the '+fleet[planeID][0]+' at <b>'+fmt(rank[0].mean)+'</b>. Average saving versus random is '+fmt(rank[0].delta.mean)+'.</p><div class=scroll>'+table(['Method','Mean','Median','5th–95th','SD (s)','95% CI ± (s)','Win share','Saved vs random (s)'],rank.map(s=>[s.name,'<b class=mint>'+fmt(s.mean)+'</b>',fmt(s.median),fmt(s.lo)+' – '+fmt(s.hi),s.sd.toFixed(1),s.ci.toFixed(1),(s.wins*100).toFixed(1)+'%',s.delta.mean.toFixed(1)]) )+'</div><p class=sub>Times are minutes and seconds. The 5th–95th percentile range describes individual runs. The 95% confidence interval estimates uncertainty in the mean using a t multiplier. Tied winners split the win. Negative savings mean a slower method.</p>'
+ }
+ $('matrix').innerHTML=table(['Method',...fleet.map(([s])=>s.replace('Airbus ','').replace('Boeing ','').replace('Embraer ','').replace('12-row experiment','12 rows').replace('850-seat stress test','850 seats'))],names.map((n,id)=>[n,...batch.map(v=>{
+ if(!v.summary)return '…';let a=v.summary.map(s=>s.mean),min=Math.min(...a),f=(a[id]-min)/(Math.max(...a)-min||1);
+ return '<span style="display:block;padding:11px 7px;border-radius:5px;background:rgba(60,224,184,'+(.08+.77*(1-f)**2)+');color:'+(f<.28?'#041c1a':'#fff')+'">'+fmt(a[id])+'</span>'
+ })]))
+}
+function analyze(){
+ if(batch){showBatch();return}
+ startBatch()
+}
+function startBatch(){
+ clearBatch();let mine=token,c={...cfg},n=+$('trials').value,completed=0;
+ batch=fleet.map(()=>({raw:[]}));busy=true;$('run').textContent='Stop';
+ const queue=[planeID,...fleet.map((_,i)=>i).filter(i=>i!==planeID)];
+ function work(){
+ if(mine!==token)return;
+ const start=performance.now();
+ do{
+ let i=queue[0],b=batch[i],m=manifest(i,c,c.seed+b.raw.length);
+ b.raw.push(names.map((_,id)=>{let {end,conflicts,wait,gateWait}=simulate(m,id,false);return {end,conflicts,wait,gateWait}}));completed++;
+ if(b.raw.length===n){b.summary=summarize(b);queue.shift();if(tab===2)showBatch()}
+ }while(queue.length&&performance.now()-start<14);
+ $('work').style.width=100*completed/(n*fleet.length)+'%';
+ $('anote').textContent=completed+' / '+n*fleet.length+' passenger lists · 9 strategies each · Seeds '+c.seed+'–'+(c.seed+n-1)+' · '+(c.mode?'Timed arrivals':'Ready queue');
+ if(queue.length)setTimeout(work,5);else{busy=false;$('run').textContent='Run again';$('csv').disabled=false}
+ }
+ work()
+}
+$('run').onclick=()=>{if(busy){clearBatch();$('anote').textContent='Analysis stopped. Select Run analysis to start again.'}else startBatch()};
+$('trials').onchange=()=>{clearBatch();$('anote').textContent='Select Run analysis to compare all aircraft with this sample size.'};
+$('csv').onclick=()=>{
+ let csv=['aircraft,capacity,passengers,seed,method,seconds,seat_conflicts,aisle_wait_person_s,door_wait_person_s,mode,'+params.map(x=>x[0]).join(',')];
+ let conf=[cfg.mode?'timed':'ready',...params.map(x=>cfg[x[0]])].join(',');
+ batch.forEach((b,i)=>b.raw.forEach((a,j)=>a.forEach((v,id)=>csv.push([fleet[i][0],totalSeats(i),Math.round(totalSeats(i)*cfg.load/100),cfg.seed+j,names[id],v.end.toFixed(3),v.conflicts,v.wait.toFixed(3),v.gateWait.toFixed(3),conf].join(',')))));
+ let url=URL.createObjectURL(new Blob([csv.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='boarding-lab-seed-'+cfg.seed+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+function benchmark(){
+ const ids=[7,0,4,3,5],observed=[216,284,253,371,414],base={...defaults,groups:3},fitted={...base,stow:8,move:1,seed:21};
+ function sample(c,n){
+  let sums=ids.map(()=>0);
+  for(let j=0;j<n;j++){
+   let m=manifest(9,c,c.seed+j);
+   ids.forEach((id,k)=>sums[k]+=simulate(m,id,false,true).end/n)
+  }
+  return sums
+ }
+ const standard=sample({...base,seed:1},20),test=sample(fitted,100);
+ function gap(v,i){let d=Math.round((v/observed[i]-1)*100);return (d>0?'+':'')+d+'%'}
+ $('validation').innerHTML='<h2>Reality check · 72 passengers</h2><p>Steffen and Hotchkiss tested five methods once each in a 12-row mock cabin. Both simulations use a ready queue, three zones and a full cabin. These benchmarks stay fixed as you change settings.</p><div class=scroll>'+table(['Strategy','Observed','Default mean','Error','Fitted mean','Error','Use'],ids.map((id,i)=>[names[id],fmt(observed[i]),fmt(standard[i]),gap(standard[i],i),fmt(test[i]),gap(test[i],i),i<2?'Fit':'Holdout']))+'</div><p>The default run uses seeds 1–20. The optional preset reduces mean storage to 8 seconds and each seating movement to 1 second. These are fitted parameters, not measured passenger behavior. Fitted means above use fresh seeds 21–120.</p><p class=sub>We selected values using only Steffen and random times, minimizing squared relative errors across seeds 1–20. The search varied storage from 3 to 15 seconds in 0.5-second steps and movement from 1 to 3 seconds in 0.1-second steps. The other three methods were held out. Rotating zones approximates the study’s rear, front, center blocks. Different bags, ordering and assumptions about aisle blocking limit how closely this can reproduce the experiment. Source: Steffen &amp; Hotchkiss, Table 1 (2012).</p><button class="outline gap" id=fit>Try the fitted 72-seat preset</button><p class=sub>This resets all settings and opens a four-way race. Restore the original timing assumptions in Settings → Defaults.</p>';
+ $('fit').onclick=()=>{cfg={...fitted};planeID=9;racers=[7,0,4,3];tab=1;clearBatch();load();window.scrollTo(0,0)}
+}
+$('info').onclick=$('help').onclick=()=>modal('Methods & assumptions',`
+<p>Choose a flight and press Play, or drag the timeline. Zoom and scroll to follow individual rows. Race runs 2–6 flights on one clock. Analyze compares all strategies on identical lists per seed and aircraft. The first screen is a paused example.</p>
+<h3>Boarding order</h3>`+names.map((n,i)=>'<p><b class=mint>'+n+'</b> · '+descriptions[i]+'</p>').join('')+`
+<h3>From door to seat</h3>
+<p>Time starts with the first entry and stops once everyone is seated. A ready queue keeps the entrance supplied. Timed arrivals add random gaps at the door. Both modes allow a queue to accumulate. Everyone enters through one shared front door. Each passenger takes the assigned aisle, with no passing. Deep center seats use the nearest aisle. Equal distances alternate by row.</p>
+<p>Layouts are illustrative economy cabins. Decks share an entrance and have independent aisles. Travel to the other aisle or deck is instantaneous. The model omits stairs, families, priority, full bins and missed flights. Aircraft drawings are schematic.</p>
+<p>Each step reserves an aisle cell. Obstructions add 4, 5 or 9 total movement units depending on which seats must clear, versus 1 for an open row. Yellow figures illustrate temporary standing within the row interaction. They do not reserve separate aisle cells. Seated counts track completed arrivals, so standing does not reverse the tally. Heat colors show cumulative aisle wait, excluding the door, storage and seating.</p>
+<h3>Default values and evidence</h3>
+<p><b>Field measurements [1].</b> Timed arrivals use exponential gaps averaging 3.7 seconds. Stowing uses a Weibull distribution with shape 1.7, rescaled to a 14-second mean from the published 13.9 seconds. The movement counts follow the study’s seating model.</p>
+<p><b>Published model choices [2].</b> Each aisle cell is 0.4 m long. The default walking speed is 0.8 m/s.</p>
+<p><b>Scenario estimates.</b> A full cabin, 90% probability of a bag, uniform speed variation of ±20%, 0.8 m row spacing, 2.4 seconds per movement, five geographic zones and perfect adherence. Changing adherence randomly relocates a fraction of ordered passengers. Random boarding stays unchanged. The front entrance has a minimum spacing of one cell at the configured mean speed.</p>
+<p><b>Reproducibility.</b> The same seed recreates the same manifest at fixed settings. Zone count affects geographic strategies. Reverse pyramid combines zone and seat depth, so its number of groups may exceed the zone count. The two Steffen variants are adaptations. The animation and comparison use the same event scheduler. The clock displays rounded seconds. CSV times use milliseconds.</p>
+<h3>References</h3>
+<p>[1] M. Schultz (2018), <a href="https://www.mdpi.com/2226-4310/5/1/27" target="_blank" rel="noopener">Field Trial Measurements to Validate a Stochastic Aircraft Boarding Model</a>, §§ 3.3–3.5. DOI 10.3390/aerospace5010027.</p>
+<p>[2] M. Schultz, DLR (2014), <a href="https://www.din.de/resource/blob/77752/3705e12af1f8f60a9f6ff4c24ba54140/praesentation-ila-boarding-michael-schultz-dlr-2014-data.pdf" target="_blank" rel="noopener">Boarding Efficiency</a>, discrete aisle model.</p>
+<p>[3] J. Steffen &amp; J. Hotchkiss (2012), <a href="https://arxiv.org/abs/1108.5211" target="_blank" rel="noopener">Experimental test of airplane boarding methods</a>, Table 1. DOI 10.1016/j.jairtraman.2011.10.003.</p>
+<p>All simulation features run locally. Only opening these optional links requires internet access.</p>`);
+load();t=Math.floor(duration*.37);draw();benchmark();requestAnimationFrame(tick)
+</script></html>
